@@ -1,6 +1,7 @@
 // src/pages/home/Home.jsx
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { SaturdaySessions } from "../../components/SaturdaySessions";
 import {
   FaArrowRight,
   FaCalendarAlt,
@@ -257,33 +258,56 @@ const Home = () => {
           </div>
         </section>
 
+        
         {/* AUTUMN TERM */}
         <section
-          id="summer-term"
+          id="autumn-term"
           ref={termRef}
-          className={`bg-black px-4 py-16 transition-all duration-700 sm:px-6 sm:py-20 lg:px-10 lg:py-24 ${
-            termVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          aria-labelledby="autumn-term-heading"
+          className={`bg-black px-4 py-16 transition-all duration-700 motion-reduce:transition-none sm:px-6 sm:py-20 lg:px-10 lg:py-24 ${
+            termVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
           }`}
         >
           <div className="mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-3xl border border-[#2f8f2f]/40 bg-[#071007] p-4 shadow-2xl sm:p-7 md:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:p-12">
-            <div>
+
+            {/* LEFT COLUMN */}
+            <div className="min-w-0">
               <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#f5b400] sm:text-sm">
                 Autumn Term 2026
               </p>
 
-              <h2 className="mt-4 text-3xl font-black uppercase leading-none sm:text-4xl md:text-5xl lg:text-6xl">
+              <h2
+                id="autumn-term-heading"
+                className="mt-4 break-words text-3xl font-black uppercase leading-none text-white sm:text-4xl md:text-5xl lg:text-6xl"
+              >
                 Brawlers Boxing
               </h2>
 
-              <p className="mt-6 max-w-xl text-sm leading-6 text-white/70 sm:text-base sm:leading-7 md:text-lg">
-                Weekly Saturday sessions at Osmani Trust for Cubs aged 5-10 and
-                Tigers aged 11-17.
+              <p className="mt-6 max-w-xl text-sm leading-6 text-white/80 sm:text-base sm:leading-7 md:text-lg">
+                Join our weekly Saturday boxing sessions at
+                Osmani Trust, designed for children and teenagers
+                aged 4-17.
+              </p>
+
+              <p className="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
+                Our programme includes Turtles, Cubs, Tigers
+                (Boys Only) and Girls Only classes, helping
+                young people develop confidence, discipline,
+                fitness and boxing skills.
+              </p>
+
+              <p className="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+                New members can join throughout the term,
+                with fees adjusted according to the sessions
+                remaining.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={SIGNUP_URL}
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#f5b400] px-5 py-4 text-center text-[11px] font-black uppercase tracking-[0.08em] text-black transition hover:scale-105 hover:bg-[#ffca28] sm:w-auto sm:px-8 sm:text-sm"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#f5b400] px-5 py-4 text-center text-[11px] font-black uppercase tracking-[0.08em] text-black transition hover:scale-105 hover:bg-[#ffca28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5b400] motion-reduce:transform-none sm:w-auto sm:px-8 sm:text-sm"
                 >
                   Sign Up Now
                 </a>
@@ -291,30 +315,44 @@ const Home = () => {
                 <button
                   type="button"
                   onClick={() => navigate("/contact")}
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/20 px-5 py-4 text-center text-[11px] font-bold uppercase tracking-[0.08em] text-white transition hover:border-[#f5b400] hover:text-[#f5b400] sm:w-auto sm:px-8 sm:text-sm"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/30 px-5 py-4 text-center text-[11px] font-bold uppercase tracking-[0.08em] text-white transition hover:border-[#f5b400] hover:text-[#f5b400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5b400] sm:w-auto sm:px-8 sm:text-sm"
                 >
                   Ask a Question
                 </button>
               </div>
             </div>
 
-            <div className="grid gap-4">
+            {/* RIGHT COLUMN */}
+            <div className="grid min-w-0 content-start gap-4">
+
+              {/* Term Dates */}
               <InfoCard
                 icon={<FaCalendarAlt />}
                 title="Dates"
                 main="Saturday 10th October 2026"
                 sub="to Saturday 26th December 2026"
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <InfoCard title="Cubs" main="Ages 5-10" sub="12:45pm - 1:45pm" green />
-                <InfoCard title="Tigers" main="Ages 11-17" sub="1:45pm - 2:45pm" gold />
-              </div>
+
+              {/* Four Saturday Sessions */}
+              <SaturdaySessions />
+
+              {/* Membership Fee */}
+              <InfoCard
+                title="Membership Fee"
+                main="£100"
+                sub="Per child for the full 3-month programme"
+                gold
+              />
+
+              {/* Venue */}
               <InfoCard
                 icon={<FaMapMarkerAlt />}
                 title="Venue"
                 main="Osmani Trust"
                 sub="58 Underwood Road, London E1 5AW"
               />
+
+              {/* Contact */}
               <InfoCard
                 icon={<FaEnvelope />}
                 title="Contact"
@@ -324,6 +362,7 @@ const Home = () => {
             </div>
           </div>
         </section>
+
 
         {/* PARTNERS */}
         <section

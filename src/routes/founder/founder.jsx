@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CoachHistoryTimeline, { coachHTimelineData } from '../../components/timeline/CoachHistoryTimeline';
 import './founder.css';
-import Hannan from '../../assets/images/hanan.jpeg';
+import Hannan from '../../assets/images/coach-h.jpeg';
 import { FaInstagram, FaLinkedin, FaTrophy, FaGraduationCap, FaRunning, FaHeart, FaUsers, FaAward } from "react-icons/fa";
 import { HiOutlineLightBulb } from "react-icons/hi";
 import Project1 from '../../assets/images/boxing-banner.jpg';
@@ -107,19 +107,27 @@ const Founder = () => {
                     </div>
 
                     {/* Main Content */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-3">
+
                         {/* Founder Image & Social */}
-                        <div className="lg:col-span-1 flex flex-col items-center">
-                            <div className="relative group">
-                                <div className="absolute -inset-4 bg-gradient-to-r from-[#f5b400] to-[#e6a500] rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition duration-300"></div>
-                                <div className="relative w-64 h-64 rounded-2xl overflow-hidden shadow-2xl border-4 border-[#f5b400]/20 bg-[#181a1f]">
+                        <div className="flex flex-col items-center lg:col-span-1">
+                            <div className="group relative w-full max-w-[320px]">
+
+                                {/* Gold Glow Effect */}
+                                <div className="absolute -inset-4 rounded-2xl bg-gradient-to-r from-[#f5b400] to-[#e6a500] opacity-25 blur-lg transition duration-300 group-hover:opacity-40" />
+
+                                {/* Portrait Image */}
+                                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border-4 border-[#f5b400]/20 bg-[#181a1f] shadow-2xl">
                                     <img
                                         src={Hannan}
                                         alt="Abdul Hannan - Founder of The Butterfly Movement"
-                                        className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
+                                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                        loading="lazy"
                                     />
                                 </div>
+
                             </div>
+
                             
                             {/* Social Links */}
                             <div className="mt-8 flex gap-6">

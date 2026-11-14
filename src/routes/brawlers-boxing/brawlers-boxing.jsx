@@ -17,20 +17,34 @@ import BBNewSession from "../../assets/images/bb-new-session.jpeg";
 import SelectedImage from "../../components/gallery/image/SelectedImage";
 import CUBSImage from "../../assets/images/cubs.jpg";
 import TIGERSImage from "../../assets/images/tigers.jpg";
+import TURTLESImage from "../../assets/images/turtles.png";
 import SEO from '../../components/SEO';
 import SteelWarrior from "../../assets/images/steel-warrior.jpeg";
 import BrawlersBoxingPoster5 from "../../assets/images/brawlers-boxing-poster-5.jpg";
 
 const SIGNUP_URL = "https://signup.thebutterflymovement.health/signup";
 
+
 const brawlersClasses = [
+  {
+    id: "turtles",
+    title: "Turtles",
+    subtitle: "Little Champions",
+    age: "Ages 4-7",
+    day: "Saturday",
+    time: "12:15pm - 1:00pm",
+    location: "Osmani Trust, E1 5AW",
+    coach: "Coach H & Team",
+    imageUrl: TURTLESImage,
+    accent: "green",
+  },
   {
     id: "cubs",
     title: "Cubs",
-    subtitle: "Fundamentals",
-    age: "Ages 5-10",
+    subtitle: "Boxing Fundamentals",
+    age: "Ages 8-11",
     day: "Saturday",
-    time: "12:45pm - 1:45pm",
+    time: "1:00pm - 1:55pm",
     location: "Osmani Trust, E1 5AW",
     coach: "Coach H & Team",
     imageUrl: CUBSImage,
@@ -39,16 +53,29 @@ const brawlersClasses = [
   {
     id: "tigers",
     title: "Tigers",
-    subtitle: "Technical Boxing",
-    age: "Ages 11-17",
+    subtitle: "Technical Boxing · Boys Only",
+    age: "Ages 12-17",
     day: "Saturday",
-    time: "1:45pm - 2:45pm",
+    time: "2:00pm - 3:00pm",
     location: "Osmani Trust, E1 5AW",
     coach: "Coach H & Team",
     imageUrl: TIGERSImage,
     accent: "gold",
   },
+  {
+    id: "girls",
+    title: "Girls Only",
+    subtitle: "Boxing & Confidence",
+    age: "Ages 11-16",
+    day: "Saturday",
+    time: "3:00pm - 4:00pm",
+    location: "Osmani Trust, E1 5AW",
+    coach: "Female Instructor & Team",
+    imageUrl: "",
+    accent: "gold",
+  },
 ];
+
 
 const benefits = [
   "Confidence and self-belief",
@@ -275,62 +302,104 @@ const BrawlersBoxing = ({ setImageId }) => {
           </div>
         </section>
 
+
         {/* CLASSES */}
         <section
           id="classes"
+          aria-labelledby="classes-heading"
           className="bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
         >
           <div className="mx-auto max-w-7xl">
+
+            {/* Section Heading */}
             <div className="mb-10 max-w-3xl sm:mb-14">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-[#f5b400] sm:text-sm">
                 Boxing Classes
               </p>
 
-              <h2 className="mt-4 text-3xl font-black uppercase leading-none sm:text-4xl md:text-5xl lg:text-6xl">
+              <h2
+                id="classes-heading"
+                className="mt-4 text-3xl font-black uppercase leading-none text-white sm:text-4xl md:text-5xl lg:text-6xl"
+              >
                 Choose Your Session
               </h2>
 
               <p className="mt-5 text-sm leading-7 text-white/70 sm:text-base md:text-lg">
-                Saturday classes are split by age group so every young person can
-                train safely, progress confidently and feel part of the team.
+                Our Saturday boxing programme offers four age-based
+                sessions for children and teenagers aged 4-17.
+                From first-time beginners to developing young boxers,
+                every session is designed to build confidence,
+                discipline, fitness and boxing skills.
               </p>
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            {/* Four Boxing Classes */}
+            <div className="grid min-w-0 grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
               {brawlersClasses.map((item) => (
-                <ClassCard key={item.id} item={item} />
+                <div key={item.id} className="min-w-0">
+                  <ClassCard item={item} />
+                </div>
               ))}
             </div>
+
           </div>
         </section>
 
+
+
         {/* AUTUMN TERM / SIGNUP */}
-        <section className="bg-[#0b0d10] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-3xl border border-[#2f8f2f]/40 bg-[#071007] p-5 shadow-2xl sm:p-7 md:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:p-12">
+        <section
+          aria-labelledby="registration-heading"
+          className="bg-[#0b0d10] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
+        >
+          <div className="mx-auto grid max-w-7xl gap-8 overflow-hidden rounded-3xl border border-[#2f8f2f]/40 bg-[#071007] p-5 shadow-2xl sm:p-7 md:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:p-12">
+
+            {/* LEFT COLUMN */}
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-[#f5b400] sm:text-sm">
                 Autumn Term 2026
               </p>
 
-              <h2 className="mt-4 text-3xl font-black uppercase leading-none sm:text-4xl md:text-5xl">
+              <h2
+                id="registration-heading"
+                className="mt-4 text-3xl font-black uppercase leading-none text-white sm:text-4xl md:text-5xl"
+              >
                 Registration Open
               </h2>
 
-              <p className="mt-5 text-sm leading-7 text-white/70 sm:text-base">
-                Join the next Brawlers Boxing term at Osmani Trust. Limited
-                places are available for each age group.
+              <p className="mt-5 text-sm leading-7 text-white/80 sm:text-base">
+                Join our Brawlers Boxing programme at Osmani Trust.
+                We offer weekly Saturday boxing sessions for children
+                and teenagers aged 4-17, including dedicated Boys Only
+                and Girls Only classes.
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-white/80 sm:text-base">
+                New members are welcome throughout the term.
+                Membership fees are adjusted based on the number
+                of sessions remaining.
+              </p>
+
+              <p className="mt-4 text-sm font-semibold text-[#f5b400] sm:text-base">
+                First session is a free trial!
               </p>
 
               <a
                 href={SIGNUP_URL}
-                className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#f5b400] px-6 py-4 text-center text-xs font-black uppercase tracking-[0.12em] text-black transition hover:scale-105 hover:bg-[#ffcc22] sm:w-auto sm:px-8 sm:text-sm"
+                className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#f5b400] px-6 py-4 text-center text-xs font-black uppercase tracking-[0.12em] text-black transition hover:scale-105 hover:bg-[#ffcc22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5b400] motion-reduce:transform-none sm:w-auto sm:px-8 sm:text-sm"
               >
                 Sign Up Now
-                <FaArrowRight className="ml-3 shrink-0" />
+                <FaArrowRight
+                  aria-hidden="true"
+                  className="ml-3 shrink-0"
+                />
               </a>
             </div>
 
-            <div className="grid min-w-0 gap-4">
+            {/* RIGHT COLUMN */}
+            <div className="grid min-w-0 content-start gap-4">
+
+              {/* Term Dates */}
               <InfoCard
                 icon={<FaCalendarAlt />}
                 title="Dates"
@@ -338,32 +407,62 @@ const BrawlersBoxing = ({ setImageId }) => {
                 sub="to Saturday 26th December 2026"
               />
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              {/* Saturday Training Sessions */}
+              <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+
+                <InfoCard
+                  icon={<FaUsers />}
+                  title="Turtles"
+                  main="Ages 4-7"
+                  sub="12:15pm - 1:00pm"
+                  green
+                />
+
                 <InfoCard
                   icon={<FaUsers />}
                   title="Cubs"
-                  main="Ages 5-10"
-                  sub="12:45pm - 1:45pm"
+                  main="Ages 8-12"
+                  sub="1:00pm - 1:55pm"
                   green
                 />
+
                 <InfoCard
                   icon={<FaUsers />}
-                  title="Tigers"
-                  main="Ages 11-17"
-                  sub="1:45pm - 2:45pm"
+                  title="Tigers (Boys Only)"
+                  main="Ages 12-17"
+                  sub="2:00pm - 3:00pm"
+                  gold
+                />
+
+                <InfoCard
+                  icon={<FaUsers />}
+                  title="Girls Only"
+                  main="Ages 11-16"
+                  sub="3:00pm - 4:00pm"
                   gold
                 />
               </div>
 
+              {/* Membership Fee */}
+              <InfoCard
+                title="Membership Fee"
+                main="£100"
+                sub="Per child for the full 3-month programme"
+                gold
+              />
+
+              {/* Venue */}
               <InfoCard
                 icon={<FaMapMarkerAlt />}
                 title="Venue"
                 main="Osmani Trust"
                 sub="58 Underwood Road, London E1 5AW"
               />
+
             </div>
           </div>
         </section>
+
 
         {/* BENEFITS */}
         <section className="bg-black px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
