@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://www.thebutterflymovement.health';
@@ -36,3 +37,11 @@ export default function SEO({
     </Helmet>
   );
 }
+
+SEO.propTypes = {
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  path: PropTypes.string,
+  image: PropTypes.string,
+  schema: PropTypes.object,
+};

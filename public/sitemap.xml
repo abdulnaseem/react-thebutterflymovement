@@ -5,7 +5,11 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.thebutterflymovement.health/about</loc>
+    <loc>https://www.thebutterflymovement.health/our-story</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thebutterflymovement.health/projects</loc>
     <priority>0.8</priority>
   </url>
   <url>
@@ -13,7 +17,15 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.thebutterflymovement.health/grappling</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.thebutterflymovement.health/founder</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.thebutterflymovement.health/team</loc>
     <priority>0.7</priority>
   </url>
   <url>

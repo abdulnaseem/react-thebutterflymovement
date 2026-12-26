@@ -1,0 +1,342 @@
+/*
+ * The Butterfly Movement design system.
+ *
+ * Rules are scoped to `tbm-` classes, so nothing here restyles a bare element.
+ */
+:root {
+  --tbm-header-height: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --tbm-header-height: 5.5rem;
+  }
+}
+
+/* Applied to the outermost element of each region of the page. */
+.tbm-site {
+  background-color: #fff;
+  color: theme("colors.ink.DEFAULT");
+  font-family: theme("fontFamily.display");
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tbm-site :focus-visible,
+.tbm-skip-link:focus-visible {
+  outline: 3px solid theme("colors.forest.DEFAULT");
+  outline-offset: 3px;
+}
+
+.tbm-site .tbm-on-dark :focus-visible,
+.tbm-lightbox :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Type ---------- */
+
+.tbm-display,
+.tbm-heading,
+.tbm-subheading {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.tbm-display {
+  /* The min() keeps the homepage headline on two lines on small phones. */
+  font-size: clamp(min(11vw, 2.75rem), 5.3vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.tbm-heading {
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* For the quieter sections that close a page. Add to .tbm-heading. */
+.tbm-heading-minor {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+
+.tbm-subheading {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.tbm-lead {
+  font-family: theme("fontFamily.reading");
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tbm-prose {
+  font-family: theme("fontFamily.reading");
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.tbm-quote {
+  font-family: theme("fontFamily.reading");
+  font-size: clamp(1.625rem, 3vw, 2.625rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* The first letter of each value, spelling a word down the page. */
+.tbm-initial {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* One type family, two programme voices, using Archivo's width axis. */
+.tbm-voice-brawlers-boxing {
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tbm-voice-grappling {
+  font-stretch: 120%;
+  letter-spacing: -0.03em;
+}
+
+/* The programme name at the top of its own page. */
+.tbm-title-brawlers-boxing,
+.tbm-title-grappling {
+  line-height: 0.86;
+  overflow-wrap: normal;
+}
+
+.tbm-title-brawlers-boxing {
+  font-size: clamp(4rem, 12.5vw, 9.5rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Beside the introduction, the title has to fit its own column. */
+@media (min-width: 1024px) {
+  .tbm-title-brawlers-boxing {
+    font-size: min(10.6vw, 9.5rem);
+  }
+}
+
+.tbm-title-grappling {
+  font-size: clamp(2.5rem, 12.6vw, 11rem);
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+/* ---------- Links and buttons ---------- */
+
+.tbm-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid theme("colors.forest.DEFAULT");
+  border-radius: 2px;
+  background-color: theme("colors.forest.DEFAULT");
+  padding: 0.625rem 1.5rem;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.tbm-button:hover {
+  border-color: theme("colors.forest.dark");
+  background-color: theme("colors.forest.dark");
+}
+
+/* Second-choice button, and the button for dark bands. */
+.tbm-button-quiet {
+  background-color: transparent;
+  color: theme("colors.forest.DEFAULT");
+}
+
+.tbm-button-quiet:hover {
+  background-color: theme("colors.olive.tint");
+}
+
+.tbm-on-dark .tbm-button {
+  border-color: #fff;
+  background-color: #fff;
+  color: theme("colors.ink.DEFAULT");
+}
+
+.tbm-on-dark .tbm-button:hover {
+  border-color: theme("colors.olive.tint");
+  background-color: theme("colors.olive.tint");
+}
+
+.tbm-on-dark .tbm-button-quiet {
+  background-color: transparent;
+  color: #fff;
+}
+
+.tbm-on-dark .tbm-button-quiet:hover {
+  color: theme("colors.ink.DEFAULT");
+}
+
+.tbm-link {
+  color: theme("colors.forest.DEFAULT");
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.tbm-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.tbm-on-dark .tbm-link {
+  color: #fff;
+}
+
+/* A line of links. The row gap leaves room for the touch areas below. */
+.tbm-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.0625rem 1.75rem;
+}
+
+/* On touchscreens each link can be tapped 44px high without moving anything:
+   the negative margin cancels the padding where the link is a flex item. */
+@media (pointer: coarse) {
+  .tbm-link {
+    margin-block: -0.53125rem;
+    padding-block: 0.53125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tbm-button {
+    transition: none;
+  }
+}
+
+/* ---------- Forms ---------- */
+
+/* Moving to a field keeps its label below the fixed header, and keeps more than
+   the first line of a long box above the bottom of the screen. */
+html:has(.tbm-field) {
+  scroll-padding-block: calc(var(--tbm-header-height) + 5rem) 8rem;
+}
+
+.tbm-field {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid theme("colors.field");
+  border-radius: 2px;
+  background-color: #fff;
+  padding: 0.625rem 0.875rem;
+}
+
+textarea.tbm-field {
+  resize: vertical;
+}
+
+.tbm-field[aria-invalid="true"] {
+  border-color: #a32a25;
+  box-shadow: inset 0 0 0 1px #a32a25;
+}
+
+.tbm-error {
+  color: #a32a25;
+  font-weight: 600;
+}
+
+/* ---------- Signature cut ---------- */
+
+/* The 60 degree cut found in the wings of the logo. One photograph a page. */
+.tbm-wing-cut {
+  --cut: clamp(1.75rem, 4vw, 4rem);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut) * 1.732)
+  );
+}
+
+/* ---------- Gallery ---------- */
+
+/* Each photograph's share of a row follows its proportions, so everything in
+   a row ends up the same height without cropping. */
+.tbm-gallery {
+  --row-height: 5.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .tbm-gallery {
+    --row-height: 9.5rem;
+  }
+}
+
+.tbm-gallery > li {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+}
+
+/* Stops a short last row from stretching. */
+.tbm-gallery::after {
+  flex: 1000 1 0;
+  content: "";
+}
+
+.tbm-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background-color: theme("colors.ink.DEFAULT");
+  padding-block: 0.5rem;
+  color: #fff;
+}
+
+.tbm-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* ---------- Skip link ---------- */
+
+.tbm-skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  transform: translateY(-200%);
+  background-color: #fff;
+  padding: 0.75rem 1.25rem;
+  color: theme("colors.forest.DEFAULT");
+  font-family: theme("fontFamily.display");
+  font-weight: 600;
+}
+
+.tbm-skip-link:focus {
+  transform: none;
+}
+
+/* Keeps in-page link targets clear of the fixed header. */
+.tbm-anchor {
+  scroll-margin-top: calc(var(--tbm-header-height) + 1.5rem);
+}

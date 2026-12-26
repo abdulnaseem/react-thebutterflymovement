@@ -1,22 +1,64 @@
-import { Fragment } from 'react';
-import GalleryItem from './GalleryItem';
+import { useId, useRef, useState } from "react";
+import PropTypes from "prop-types";
+import GalleryLink from "./GalleryLink";
 
-const Gallery = ({ data, setImageId, projectUrl, onImageClick }) => {
+/**
+ * Photographs in rows of equal height, each keeping its own proportions.
+ * Set `initialCount` to hold the rest back behind a "Show all" button.
+ */
+export default function Gallery({ photos, basePath, label, initialCount }) {
+  const listId = useId();
+  const listRef = useRef(null);
+  const [showAll, setShowAll] = useState(false);
+  const shortened = initialCount < photos.length && !showAll;
+  const visible = shortened ? photos.slice(0, initialCount) : photos;
+
+  const revealAll = () => {
+    setShowAll(true);
+    // The button disappears, so move focus to the first new photograph.
+    requestAnimationFrame(() =>
+      listRef.current?.children[initialCount]
+        ?.querySelector("a")
+        .focus({ preventScroll: true }),
+    );
+  };
+
   return (
-    <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-      {data.images.map((image) => (
-        <Fragment key={image.id}>
-          <GalleryItem
-            id={image.id}
-            url={image.url}
-            setImageId={setImageId}
-            projectUrl={projectUrl}
-            onClick={() => onImageClick(image.id)}
-          />
-        </Fragment>
-      ))}
-    </div>
+    <>
+      <ul id={listId} ref={listRef} aria-label={label} className="tbm-gallery">
+        {visible.map((photo) => (
+          <li key={photo.id} style={{ "--ratio": photo.width / photo.height }}>
+            <GalleryLink
+              basePath={basePath}
+              photo={photo}
+              sizes="(min-width: 1024px) 330px, 50vw"
+            />
+          </li>
+        ))}
+      </ul>
+      {shortened && (
+        <button
+          type="button"
+          aria-controls={listId}
+          onClick={revealAll}
+          className="tbm-button tbm-button-quiet mt-6"
+        >
+          Show all {photos.length} photographs
+        </button>
+      )}
+    </>
   );
-};
+}
 
-export default Gallery;
+Gallery.propTypes = {
+  photos: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string.isRequired,
+      width: PropTypes.number.isRequired,
+      height: PropTypes.number.isRequired,
+    }),
+  ).isRequired,
+  basePath: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  initialCount: PropTypes.number,
+};
