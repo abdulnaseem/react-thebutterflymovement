@@ -317,6 +317,11 @@ textarea.tbm-field {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
+/* The page stays faintly visible around a video. */
+.tbm-lightbox-video {
+  background-color: rgb(31 36 33 / 0.92);
+}
+
 /* ---------- Skip link ---------- */
 
 .tbm-skip-link {

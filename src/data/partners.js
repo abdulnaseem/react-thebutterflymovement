@@ -1,3 +1,4 @@
+import MovingMoiLogo from "../assets/images/moving-moi-logo.jpeg";
 import OsmaniLogo from "../assets/images/osmani.jpg";
 import MosqueLogo from "../assets/images/thm.png";
 import YouthLeagueLogo from "../assets/images/thyl.png";
@@ -9,6 +10,24 @@ import YouthLeagueLogo from "../assets/images/thyl.png";
  * original proportions.
  */
 export const partners = [
+  {
+    id: "moving-moi",
+    name: "Moving Moi",
+    // As wide as the plate, which trims only plain orange above and below.
+    logo: {
+      src: MovingMoiLogo,
+      width: 2041,
+      height: 2041,
+      displayHeight: "8rem",
+    },
+    description:
+      "Moving Moi has supported The Butterfly Movement through funding and equipment, helping us deliver our programmes and create meaningful opportunities for young people in the local community.",
+    video: {
+      src: "/videos/moving-moi-collaboration.mp4",
+      width: 720,
+      height: 1280,
+    },
+  },
   {
     id: "osmani-trust",
     name: "Osmani Trust",

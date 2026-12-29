@@ -1,4 +1,5 @@
 import Section from "../../../components/layout/Section";
+import VideoLink from "../../../components/common/VideoLink";
 import { partners } from "../../../data/partners";
 
 export default function PartnersSection() {
@@ -39,7 +40,18 @@ export default function PartnersSection() {
               <h3 className="text-balance text-xl font-semibold leading-tight tracking-tight lg:text-2xl">
                 {partner.name}
               </h3>
-              <p className="text-pretty max-sm:col-span-2">{partner.description}</p>
+              <div className="max-sm:col-span-2">
+                <p className="text-pretty">{partner.description}</p>
+                {partner.video && (
+                  <VideoLink
+                    video={partner.video}
+                    label={`${partner.name} collaboration video`}
+                    className="mt-3"
+                  >
+                    Watch our collaboration
+                  </VideoLink>
+                )}
+              </div>
             </li>
           ))}
         </ul>

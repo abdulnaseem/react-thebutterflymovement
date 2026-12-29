@@ -1,36 +1,20 @@
-import { useLayoutEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { HiChevronLeft, HiChevronRight, HiOutlineX } from "react-icons/hi";
 import { useSwipeable } from "react-swipeable";
+import useModalDialog from "../../hooks/useModalDialog";
 
 const buttonClass =
   "inline-flex min-h-12 min-w-12 items-center justify-center gap-2 px-3 font-semibold hover:underline underline-offset-4";
 
-/**
- * One photograph over the page. The browser's own <dialog> keeps focus inside,
- * closes on Escape and returns focus to the thumbnail afterwards.
- */
+/** One photograph over the page. */
 export default function Lightbox({ photos, index, onShow, onClose }) {
-  const dialogRef = useRef(null);
+  const dialogProps = useModalDialog(onClose);
   const photo = photos[index];
   const widths = Object.keys(photo.sources);
 
   const showPrevious = () =>
     onShow(photos[(index - 1 + photos.length) % photos.length]);
   const showNext = () => onShow(photos[(index + 1) % photos.length]);
-
-  // A layout effect, so the dialog closes while it is still in the page.
-  // Otherwise the browser cannot hand focus back.
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    const { overflow } = document.body.style;
-    dialog.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = overflow;
-      dialog.close();
-    };
-  }, []);
 
   const swipe = useSwipeable({
     onSwipedLeft: showNext,
@@ -45,13 +29,9 @@ export default function Lightbox({ photos, index, onShow, onClose }) {
 
   return (
     <dialog
-      ref={dialogRef}
+      {...dialogProps}
       aria-label="Photograph viewer"
       onKeyDown={onKeyDown}
-      // Escape closes the dialog itself; this keeps the address in step.
-      onClose={() => {
-        if (dialogRef.current && !dialogRef.current.open) onClose();
-      }}
       className="tbm-site tbm-lightbox"
     >
       <div className="flex items-center justify-between px-2 sm:px-4">
