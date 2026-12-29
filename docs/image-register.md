@@ -10,7 +10,7 @@ to check its own records. Ages are judged by eye and may be wrong.
 
 | Photograph | Where | People shown | To confirm |
 |---|---|---|---|
-| `web/training-embrace-*` (cropped from `jj-contact-header.jpg`) | Homepage hero | Three people who appear to be adults, one blurred adult behind | That all are adults and agreed to website use; photographer's permission |
+| `web/training-embrace-*` (cropped from `jj-contact-header.jpg`) | Homepage hero, shown until the video plays and whenever it cannot | Three people who appear to be adults, one blurred adult behind | That all are adults and agreed to website use; photographer's permission |
 | `web/boxing-gloves-*`, `web/boxing-gloves-wide-*` (cropped from `boxing-banner.jpg`) | Homepage, Projects, Founder, Brawlers Boxing | Torso and gloves, no face | Photographer's permission |
 | `web/grappling-training-*` (from `tgh7.jpg`) | Homepage, Founder | Adults | Subjects' agreement; photographer's permission |
 | `web/abdul-hannan-*` (from `coach-h.jpeg`) | Homepage, Founder (large), Team | Abdul Hannan | Photographer's permission |
@@ -52,6 +52,17 @@ use is confirmed.
 | `brawlers-boxing-poster-5.jpg` | No longer shown; file kept | Face visible; ages and times on the poster are also out of date |
 | `web/gallery/ufc-workshop-*` (from `ufc-workshop/`) | Grappling, workshop gallery | Many show children's faces |
 | `web/gallery/bb-*` | Brawlers Boxing gallery | Several people may be under 18 |
+
+## Videos showing children
+
+In `public/videos/`. Confirm parental consent for website use before publishing,
+and the licence for any music.
+
+| Video | Where | Note |
+|---|---|---|
+| `tbm-hero-loop.mp4` | Homepage hero, plays automatically | **Large and prominent.** Several children's faces are clear. No sound |
+| `tbm-promotional-video.mp4` | Homepage hero link | Many children's faces are clear. Has sound |
+| `moving-moi-collaboration.mp4` | Homepage, Moving Moi | Several children's faces are clear. Has sound |
 
 ## Galleries copied from GitHub
 

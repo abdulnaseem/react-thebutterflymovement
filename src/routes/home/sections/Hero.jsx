@@ -1,11 +1,14 @@
+import { useState } from "react";
 import ButtonLink from "../../../components/common/ButtonLink";
-import Photo from "../../../components/common/Photo";
 import TextLink from "../../../components/common/TextLink";
-import { photos } from "../../../data/photos";
+import VideoLink from "../../../components/common/VideoLink";
 import { brawlersBoxing } from "../../../data/sessions";
+import { videos } from "../../../data/videos";
 import { getRegistrationLink } from "../../../utils/term";
+import HeroMedia from "./HeroMedia";
 
 export default function Hero() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const join = getRegistrationLink(
     brawlersBoxing.registration,
     "Join Brawlers Boxing",
@@ -29,17 +32,17 @@ export default function Hero() {
           <ButtonLink to="/#programmes">See our programmes</ButtonLink>
           <TextLink to={join.to}>{join.label}</TextLink>
         </div>
+        <VideoLink
+          video={videos.promotional}
+          label="The Butterfly Movement promotional video"
+          onOpenChange={setIsDialogOpen}
+          className="mt-3 self-start lg:mt-5"
+        >
+          See us in action
+        </VideoLink>
       </div>
 
-      {/* The photograph fills this box, so its shape never sets the height. */}
-      <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto">
-        <Photo
-          photo={photos.trainingEmbrace}
-          sizes="(min-width: 1024px) 48vw, 100vw"
-          priority
-          className="tbm-wing-cut absolute inset-0 h-full w-full object-cover object-[50%_18%]"
-        />
-      </div>
+      <HeroMedia isHeld={isDialogOpen} />
     </section>
   );
 }
