@@ -7,7 +7,8 @@ import GalleryPage from "../../components/gallery/GalleryPage";
 import Container from "../../components/layout/Container";
 import Section from "../../components/layout/Section";
 import SessionTable from "../../components/programmes/SessionTable";
-import TermFinishedNotice from "../../components/programmes/TermFinishedNotice";
+import TermDates from "../../components/programmes/TermDates";
+import TermNotice from "../../components/programmes/TermNotice";
 import TextLink from "../../components/common/TextLink";
 import logo from "../../assets/images/web/brawlers-boxing-logo-360.webp";
 import { brawlersGallery } from "../../data/galleries";
@@ -18,13 +19,15 @@ import { site } from "../../data/site";
 import {
   formatAges,
   getAgeRange,
+  getDatesAhead,
+  getMainTerm,
   getRegistrationLink,
   getTermFacts,
-  getTermPhase,
+  isTakingMembers,
 } from "../../utils/term";
 
 const programme = getProgramme("brawlers-boxing");
-const { day, term, venue, sessions, registration, firstSessionFree } =
+const { day, terms, venue, sessions, registration, firstSessionFree } =
   brawlersBoxing;
 const ages = formatAges(getAgeRange(sessions));
 
@@ -61,7 +64,9 @@ const campaignAims = [
 
 export default function BrawlersBoxing() {
   const open = registration.status === "open";
-  const finished = getTermPhase(term) === "finished";
+  const term = getMainTerm(terms);
+  const takingMembers = isTakingMembers(term, registration);
+  const datesAhead = getDatesAhead(brawlersBoxing);
   const register = getRegistrationLink(registration, "Register now");
 
   return (
@@ -147,12 +152,21 @@ export default function BrawlersBoxing() {
           </div>
         </Section>
 
+        {datesAhead.length > 0 && (
+          <Section id="dates" labelledBy="dates-heading">
+            <h2 id="dates-heading" className="tbm-heading tbm-voice-brawlers-boxing">
+              Term dates
+            </h2>
+            <TermDates items={datesAhead} programmeName={programme.name} />
+          </Section>
+        )}
+
         <Section id="register" labelledBy="register-heading">
           <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
             <div>
               <h2 id="register-heading" className="tbm-heading tbm-voice-brawlers-boxing">
-                {open && !finished && "Registration open"}
-                {open && finished && "Registration"}
+                {takingMembers && "Registration open"}
+                {open && !takingMembers && "Registration"}
                 {!open && "Registration closed"}
               </h2>
               <p className="tbm-prose mt-5 max-w-[34rem]">
@@ -160,8 +174,8 @@ export default function BrawlersBoxing() {
                 weekly {day} boxing sessions for children and teenagers aged{" "}
                 {ages}, including dedicated Boys Only and Girls Only classes.
               </p>
-              {finished && <TermFinishedNotice term={term} />}
-              {!finished && open && (
+              <TermNotice term={term} />
+              {takingMembers && (
                 <p className="tbm-prose mt-4 max-w-[34rem]">
                   New members are welcome throughout the term. Membership fees
                   are adjusted based on the number of sessions remaining.
